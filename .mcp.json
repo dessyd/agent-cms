@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "agent-cms": {
+      "type": "http",
+      "url": "https://agent-cms.dom-do.workers.dev/mcp",
+      "headers": {
+        "Authorization": "Bearer ${AGENT_CMS_TOKEN}"
+      }
+    }
+  }
+}

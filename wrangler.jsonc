@@ -1,0 +1,45 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "agent-cms",
+  "main": "worker.ts",
+  "compatibility_date": "2025-01-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    }
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "agent-cms-db",
+      "database_id": "5018d575-1667-4cc5-82f7-af63930ef7d8"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "ASSETS",
+      "bucket_name": "agent-cms-assets"
+    }
+  ],
+  "vectorize": [
+    {
+      "binding": "VECTORIZE",
+      "index_name": "agent-cms-content"
+    }
+  ],
+  "ai": {
+    "binding": "AI"
+  },
+  // "worker_loaders": [{"binding": "LOADER"}],  // Requires Paid plan
+  "vars": {
+    "ENVIRONMENT": "production",
+    "ASSET_BASE_URL": "https://agent-cms.dominique.workers.dev",
+    "SITE_URL": "https://monsite.com"
+  },
+  "triggers": {
+    "crons": ["* * * * *"]
+  }
+}
